@@ -32,6 +32,7 @@
     "test:visual:report:2026": "pnpm --filter @atmosphereconf/2026 test:visual:report",
     "dev:2027": "pnpm --filter @atmosphereconf/2027 dev",
     "build:2027": "pnpm --filter @atmosphereconf/2027 build",
+    "sync-speakers": "pnpm --filter @atmosphereconf/2027 sync-speakers",
     "start:2027": "pnpm --filter @atmosphereconf/2027 start",
     "preview:2027": "pnpm --filter @atmosphereconf/2027 preview",
     "astro:2027": "pnpm --filter @atmosphereconf/2027 astro",

@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SpeakersHero from "../components/speakers/SpeakersHero.astro";
+import SpeakerListing from "../components/speakers/SpeakerListing.astro";
+import SpeakCta from "../components/speakers/SpeakCta.astro";
+---
+
+<SiteLayout
+	title="Speakers — AtmosphereConf 2027"
+	description="The people building for a new internet. Four days, four tracks: Build, Create, Inform and Govern."
+	ogImage="speakers"
+>
+	<div class="sky-gradient">
+		<SpeakersHero />
+		<SpeakerListing />
+		<SpeakCta />
+	</div>
+</SiteLayout>

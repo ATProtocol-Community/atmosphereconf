@@ -9,11 +9,11 @@ const navLink =
 
 <header id="page-top" tabindex="-1" class="border-b border-line bg-white">
 	<nav
-		class="wrap flex min-h-19 flex-wrap items-center gap-4.5 py-4 text-sm md:min-h-19.75 md:flex-nowrap md:gap-10 md:py-0"
+		class="wrap flex min-h-19 flex-wrap items-center gap-4.5 py-4 text-sm lg:min-h-19.75 lg:flex-nowrap lg:gap-10 lg:py-0"
 		aria-label="Main navigation"
 	>
 		<a
-			class="md:border-r md:border-[#ddd] md:pr-10"
+			class="lg:border-r lg:border-[#ddd] lg:pr-10"
 			href="/"
 			aria-label="AtmosphereConf 2027 home"
 			><img
@@ -25,13 +25,16 @@ const navLink =
 			/></a
 		>
 		<div
-			class="flex items-center gap-4 text-xs max-md:order-last max-md:w-full md:gap-10 md:text-sm [&>a:hover]:underline [&>a:hover]:underline-offset-4"
+			class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs whitespace-nowrap max-lg:order-last max-lg:w-full md:gap-x-8 md:text-sm lg:gap-10 [&>a:hover]:underline [&>a:hover]:underline-offset-4"
 		>
 			<a class={navLink} href="/attend" aria-current={current("/attend")}
 				>Attend</a
 			>
 			<a class={navLink} href="/speak" aria-current={current("/speak")}
 				>Call for presentations</a
+			>
+			<a class={navLink} href="/speakers" aria-current={current("/speakers")}
+				>Speakers</a
 			>
 			<a class={navLink} href="/science" aria-current={current("/science")}
 				>Attend ATScience</a
