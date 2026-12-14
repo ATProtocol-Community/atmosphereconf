@@ -3,7 +3,20 @@ import vancouver from "../../../images/illustrations/vancouver-stamp.png";
 import seattle from "../../../images/illustrations/seattle-stamp.png";
 import Airplane from "../../../images/airplane.svg";
 import CloudMarquee from "../site/CloudMarquee.astro";
-import { cfp } from "../../data/cfp";
+import { cfp, cfpPhase, formatDay } from "../../data/cfp";
+
+// Between rounds the button jumps to the "Round 2 opens" countdown instead of
+// the closed form. After the last round there is no button.
+const phase = cfpPhase();
+const cta =
+	phase.status === "open"
+		? { href: cfp.submissionUrl, label: "Submit your proposal" }
+		: phase.status === "between"
+			? {
+					href: "#deadline-title",
+					label: `${phase.next.name} opens ${formatDay(phase.next.opens)}`,
+				}
+			: undefined;
 ---
 
 <section
@@ -40,21 +53,24 @@ import { cfp } from "../../data/cfp";
 		</div>
 		<!-- overflow-visible lets the plane fly past the edges, so the hover fill
 		grows with scale instead of sliding in from a clipped edge. -->
-		<a
-			class="group btn mt-8 overflow-visible py-4 pr-24 pl-7 text-lg font-medium before:origin-bottom before:translate-none before:scale-y-0 before:transition-[scale] before:duration-250 hover:before:scale-y-100 md:mt-10 md:py-5 md:pr-36 md:pl-9 md:text-2xl"
-			href={cfp.submissionUrl}
-		>
-			<Airplane
-				data-scene="airplane"
-				class="pointer-events-none absolute top-1/2 -right-5 z-1 h-auto w-60 -translate-y-[48%] overflow-visible transition-transform duration-250 group-hover:translate-x-1 md:-right-6 md:w-80"
-				aria-hidden="true"
-			/>
-			<!-- Sits above the plane's trail; the background hides the trail behind it. -->
-			<span
-				class="relative z-2 bg-navy transition-colors duration-250 group-hover:bg-blue"
-				>Submit your proposal</span
-			>
-		</a>
+		{
+			cta && (
+				<a
+					class="group btn mt-8 overflow-visible py-4 pr-24 pl-7 text-lg font-medium before:origin-bottom before:translate-none before:scale-y-0 before:transition-[scale] before:duration-250 hover:before:scale-y-100 md:mt-10 md:py-5 md:pr-36 md:pl-9 md:text-2xl"
+					href={cta.href}
+				>
+					<Airplane
+						data-scene="airplane"
+						class="pointer-events-none absolute top-1/2 -right-5 z-1 h-auto w-60 -translate-y-[48%] overflow-visible transition-transform duration-250 group-hover:translate-x-1 md:-right-6 md:w-80"
+						aria-hidden="true"
+					/>
+					{/* Sits above the plane's trail; the background hides the trail behind it. */}
+					<span class="relative z-2 bg-navy transition-colors duration-250 group-hover:bg-blue">
+						{cta.label}
+					</span>
+				</a>
+			)
+		}
 	</div>
 	<CloudMarquee variant="c" class="bottom-(--cloud-gap)!" />
 </section>

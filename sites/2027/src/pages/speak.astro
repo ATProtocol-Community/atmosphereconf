@@ -5,13 +5,24 @@ import CfpDetails from "../components/cfp/CfpDetails.astro";
 import HowWeSelect from "../components/cfp/HowWeSelect.astro";
 import GoodToKnow from "../components/cfp/GoodToKnow.astro";
 import Deadline from "../components/cfp/Deadline.astro";
+import { cfpPhase, formatDay } from "../data/cfp";
+
+// The date line follows the CFP phase, so search results and link previews
+// don't keep advertising a deadline that has passed.
+const phase = cfpPhase();
+const when =
+	phase.status === "open"
+		? ` ${phase.round.name} closes ${formatDay(phase.round.closes, { year: true })}.`
+		: phase.status === "between"
+			? ` ${phase.next.name} opens ${formatDay(phase.next.opens, { year: true })}.`
+			: "";
 ---
 
 <SiteLayout
 	title="Call for presentations — AtmosphereConf 2027"
-	description="Speak at AtmosphereConf 2027 in the Netherlands. Four themes, three formats, two rounds of review. Round 1 closes 30 November 2026."
+	description={`Speak at AtmosphereConf 2027 in the Netherlands. Four themes, three formats, two rounds of review.${when}`}
 	ogImage="speak"
-	ogDescription="Submit a talk for AtmosphereConf 2027. Round 1 closes 30 November 2026."
+	ogDescription={`Submit a talk for AtmosphereConf 2027.${when}`}
 >
 	<CfpHero />
 	<CfpDetails />
