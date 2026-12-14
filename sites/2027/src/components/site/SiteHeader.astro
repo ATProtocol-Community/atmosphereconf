@@ -9,11 +9,11 @@ const navLink =
 
 <header id="page-top" tabindex="-1" class="border-b border-line bg-white">
 	<nav
-		class="wrap flex min-h-19 flex-wrap items-center gap-4.5 py-4 text-sm lg:min-h-19.75 lg:flex-nowrap lg:gap-10 lg:py-0"
+		class="wrap flex min-h-19 flex-wrap items-center gap-x-4.5 gap-y-2.5 py-3 text-sm min-[540px]:min-h-19.75 min-[540px]:flex-nowrap min-[540px]:py-0 md:gap-6 lg:gap-10"
 		aria-label="Main navigation"
 	>
 		<a
-			class="lg:border-r lg:border-[#ddd] lg:pr-10"
+			class="md:border-r md:border-[#ddd] md:pr-6 lg:pr-10"
 			href="/"
 			aria-label="AtmosphereConf 2027 home"
 			><img
@@ -25,23 +25,24 @@ const navLink =
 			/></a
 		>
 		<div
-			class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs whitespace-nowrap max-lg:order-last max-lg:w-full md:gap-x-8 md:text-sm lg:gap-10 [&>a:hover]:underline [&>a:hover]:underline-offset-4"
+			class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs whitespace-nowrap max-[539px]:order-last max-[539px]:w-full max-[539px]:justify-between max-[539px]:px-4 md:gap-x-6 md:text-sm lg:gap-10 [&>a:hover]:underline [&>a:hover]:underline-offset-4"
 		>
 			<a class={navLink} href="/attend" aria-current={current("/attend")}
 				>Attend</a
 			>
 			<a class={navLink} href="/speak" aria-current={current("/speak")}
-				>Call for presentations</a
+				>Present</a
 			>
 			<a class={navLink} href="/speakers" aria-current={current("/speakers")}
 				>Speakers</a
 			>
 			<a class={navLink} href="/science" aria-current={current("/science")}
-				>Attend ATScience</a
+				>ATScience</a
 			>
 		</div>
-		<a class="btn ml-auto" href="/#tickets"
-			>Early-goose tickets <span aria-hidden="true">▸</span></a
+		<a
+			class="btn ml-auto max-[539px]:min-h-9 max-[539px]:px-2.5 max-[539px]:py-2"
+			href="/#tickets">Tickets <span aria-hidden="true">▸</span></a
 		>
 	</nav>
 </header>
