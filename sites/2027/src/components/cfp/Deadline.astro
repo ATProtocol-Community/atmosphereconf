@@ -1,5 +1,12 @@
 ---
-import { cfp, cfpPhase, isoDay, replyNote, timeUntil } from "../../data/cfp";
+import {
+	cfp,
+	cfpPhase,
+	deadlineNote,
+	isoDay,
+	replyNote,
+	timeUntil,
+} from "../../data/cfp";
 import RunningGoose from "../../../images/guus/running.svg";
 import "../home/goose-animations.css";
 
@@ -12,6 +19,7 @@ const view =
 				heading: "Submissions close",
 				date: phase.round.closes,
 				label: phase.round.closesLabel,
+				zone: deadlineNote(phase.round.closes),
 				countdown: timeUntil(phase.round.closes),
 				note: undefined,
 			}
@@ -20,6 +28,7 @@ const view =
 					heading: `${phase.next.name} opens`,
 					date: phase.next.opens,
 					label: isoDay(phase.next.opens),
+					zone: `(${cfp.timeZone})`,
 					countdown: timeUntil(phase.next.opens, undefined, "Opens today."),
 					note: phase.previous && replyNote(phase.previous),
 				}
@@ -27,6 +36,7 @@ const view =
 					heading: "Submissions closed",
 					date: phase.previous.closes,
 					label: phase.previous.closesLabel,
+					zone: deadlineNote(phase.previous.closes),
 					countdown: undefined,
 					note: replyNote(phase.previous),
 				};
@@ -39,7 +49,7 @@ const view =
 			<time
 				class="block display text-[32px]/[1.2] md:text-[48px]/[1.2] lg:text-[64px]/[1.2]"
 				datetime={view.date.toISOString()}>{view.label}</time
-			><span class="mt-1 block text-sm text-slate">({cfp.timeZone})</span>
+			><span class="mt-1 block text-sm text-slate">{view.zone}</span>
 		</p>
 		<div
 			class="mt-6 flex items-center justify-center gap-5 min-[360px]:gap-6 md:gap-10"

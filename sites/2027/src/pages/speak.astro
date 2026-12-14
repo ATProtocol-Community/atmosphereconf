@@ -5,14 +5,14 @@ import CfpDetails from "../components/cfp/CfpDetails.astro";
 import HowWeSelect from "../components/cfp/HowWeSelect.astro";
 import GoodToKnow from "../components/cfp/GoodToKnow.astro";
 import Deadline from "../components/cfp/Deadline.astro";
-import { cfpPhase, formatDay } from "../data/cfp";
+import { cfp, cfpPhase, formatDay } from "../data/cfp";
 
 // The date line follows the CFP phase, so search results and link previews
 // don't keep advertising a deadline that has passed.
 const phase = cfpPhase();
 const when =
 	phase.status === "open"
-		? ` ${phase.round.name} closes ${formatDay(phase.round.closes, { year: true })}.`
+		? ` ${phase.round.name} closes ${formatDay(phase.round.closes, { year: true, zone: cfp.deadlineZone })} (Anywhere on Earth).`
 		: phase.status === "between"
 			? ` ${phase.next.name} opens ${formatDay(phase.next.opens, { year: true })}.`
 			: "";

@@ -5,13 +5,16 @@ export interface CfpRound {
 	reply: string;
 	opens: Date;
 	closes: Date;
-	/** Shown under "Submissions close", in `timeZone`. */
+	/** Shown under "Submissions close", in `deadlineZone`. */
 	closesLabel: string;
 	/** End of the day submitters hear back by (matches `reply`). */
 	replyBy: Date;
 }
 
 const timeZone = "Europe/Amsterdam";
+// Deadlines are 23:59 Anywhere on Earth (UTC−12), same as Pretalx. The IANA
+// name has the sign flipped: Etc/GMT+12 is UTC−12.
+const deadlineZone = "Etc/GMT+12";
 
 const rounds: CfpRound[] = [
 	{
@@ -19,7 +22,7 @@ const rounds: CfpRound[] = [
 		dates: "15 Oct — 30 Nov 2026",
 		reply: "You’ll hear from us by 18 December.",
 		opens: new Date("2026-10-15T00:00:00+02:00"),
-		closes: new Date("2026-11-30T23:59:00+01:00"),
+		closes: new Date("2026-11-30T23:59:00-12:00"),
 		closesLabel: "2026-11-30 23:59",
 		replyBy: new Date("2026-12-18T23:59:00+01:00"),
 	},
@@ -28,7 +31,7 @@ const rounds: CfpRound[] = [
 		dates: "11 Jan — 14 Feb 2027",
 		reply: "You’ll hear from us by 5 March.\nRound 2 has fewer slots.",
 		opens: new Date("2027-01-11T00:00:00+01:00"),
-		closes: new Date("2027-02-14T23:59:00+01:00"),
+		closes: new Date("2027-02-14T23:59:00-12:00"),
 		closesLabel: "2027-02-14 23:59",
 		replyBy: new Date("2027-03-05T23:59:00+01:00"),
 	},
@@ -40,6 +43,7 @@ export const cfp = {
 	// 2027 has no Code of Conduct page yet, so point at last year's.
 	codeOfConductUrl: "https://2026.atmosphereconf.org/faqs#code-of-conduct",
 	timeZone,
+	deadlineZone,
 	rounds,
 };
 
@@ -63,14 +67,30 @@ export function cfpPhase(now = new Date()): CfpPhase {
 	return { status: "closed", previous: previous ?? rounds[rounds.length - 1] };
 }
 
-/** "11 January" or, with `year`, "11 January 2027", in the conference time zone. */
-export function formatDay(date: Date, { year = false } = {}): string {
+/**
+ * "11 January" or, with `year`, "11 January 2027". Conference time zone by
+ * default; pass `zone: deadlineZone` for a deadline so it shows the AoE date.
+ */
+export function formatDay(
+	date: Date,
+	{ year = false, zone = timeZone } = {},
+): string {
 	return new Intl.DateTimeFormat("en-GB", {
 		day: "numeric",
 		month: "long",
 		...(year && { year: "numeric" }),
+		timeZone: zone,
+	}).format(date);
+}
+
+/** "Anywhere on Earth (UTC−12), that’s 15 February, 12:59 in Amsterdam." */
+export function deadlineNote(date: Date): string {
+	const local = new Intl.DateTimeFormat("en-GB", {
+		hour: "2-digit",
+		minute: "2-digit",
 		timeZone,
 	}).format(date);
+	return `Anywhere on Earth (UTC−12), that’s ${formatDay(date)}, ${local} in Amsterdam.`;
 }
 
 /** "2027-01-11" in the conference time zone (same style as `closesLabel`). */
