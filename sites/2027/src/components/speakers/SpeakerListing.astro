@@ -4,6 +4,7 @@ import Search from "../../../images/icons/ui/search.svg";
 import SpeakerRow from "./SpeakerRow.astro";
 import { speakers, tracks, type Track } from "../../data/speakers";
 
+const showTalkPlaceholder = speakers.some((speaker) => speaker.talk);
 const pill =
 	"flex h-12 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm/5 tracking-[-0.01em] whitespace-nowrap transition-colors aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white hover:border-navy";
 ---
@@ -60,8 +61,16 @@ const pill =
 	</div>
 
 	<p class="sr-only" aria-live="polite" data-speaker-count></p>
-	<ul class="flex flex-col gap-6">
-		{speakers.map((speaker) => <SpeakerRow speaker={speaker} />)}
+	{/* Two cards per row fit only while the cards carry no talk box. */}
+	<ul class:list={["grid gap-6", !showTalkPlaceholder && "lg:grid-cols-2"]}>
+		{
+			speakers.map((speaker) => (
+				<SpeakerRow
+					speaker={speaker}
+					showTalkPlaceholder={showTalkPlaceholder}
+				/>
+			))
+		}
 	</ul>
 	<p
 		class="rounded-2xl border border-line bg-white p-6 text-center text-base/6 text-slate"
