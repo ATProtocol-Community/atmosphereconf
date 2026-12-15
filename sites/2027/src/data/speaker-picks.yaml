@@ -1,0 +1,45 @@
+# The roster sets display order, identity, role and fallback details.
+# The sync fills in public profiles and confirmed talks. Until a talk is
+# confirmed, the page shows "Talk preparation in progress" and uses `track`.
+#
+# Fields (checked by the speakerPicks collection in src/content.config.ts):
+#   slug        page anchor and photo file name
+#   did         stable identity for the Pretalx match and profile link
+#   submission  optional Pretalx submission code to show; without it the
+#               sync picks one
+#   role        shown under the name
+#   track       build | create | inform | govern, used until a talk is confirmed
+#   name, bio   optional fallbacks for speakers missing from Pretalx, or
+#               missing these fields there. bio is Markdown.
+
+- slug: evelyn-osman
+  did: did:plc:lrphxvv25aibthe7xoc2eeyy
+  role: Director, Northsky Social Cooperative
+  track: build
+
+- slug: robin-berjon
+  did: did:plc:izttpdp3l6vss5crelt5kcux
+  role: Political technologist
+  track: govern
+
+- slug: erin-kissane
+  did: did:plc:qrt5rykojeg5sbsajbu4zdke
+  role: Writer and researcher, wreckage/salvage
+  track: inform
+
+- slug: gordon-brander
+  did: did:plc:dflgxbqvn3f7udrfgfx222eu
+  role: Author, Squishy Computer
+  track: build
+
+- slug: paul-frazee
+  did: did:plc:ragtjsm2j2vknwkz3zp4oxrd
+  role: CTO, Bluesky
+  track: build
+
+- slug: juliet-shen
+  did: did:plc:5ekiam2ybpgrbmpbhylb7ama
+  role: Product, ROOST
+  track: govern
+  name: Juliet Shen
+  bio: Product @ ROOST, open source software for stopping abuse.

@@ -1,4 +1,4 @@
-// Pulls the speakers listed in src/data/speaker-picks.ts from pretalx and
+// Pulls the speakers listed in src/data/speaker-picks.yaml from pretalx and
 // writes what the /speakers page needs. Safe to re-run; commit the result.
 //
 //   PRETALX_TOKEN=... pnpm sync-speakers
@@ -6,11 +6,10 @@
 // Writes src/data/speakers.pretalx.yaml and photos in images/speakers/pretalx/.
 // Only public fields are saved. The token can also read emails, reviews and
 // internal notes, so never add those here.
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { Agent } from "@atproto/api";
 import { z } from "zod";
-import { stringify } from "yaml";
-import { speakerPicks } from "../src/data/speaker-picks.ts";
+import { parse, stringify } from "yaml";
 
 const API = "https://cfp.atmosphereconf.org/api/events/atmoco2027";
 // The "Atmosphere Account" speaker question.
@@ -20,6 +19,9 @@ const TRACKS = new Set(["build", "create", "inform", "govern"]);
 const root = new URL("../", import.meta.url);
 const photoDir = new URL("images/speakers/pretalx/", root);
 const outFile = new URL("src/data/speakers.pretalx.yaml", root);
+const speakerPicks = parse(
+	await readFile(new URL("src/data/speaker-picks.yaml", root), "utf8"),
+);
 
 const token = process.env.PRETALX_TOKEN;
 if (!token) {
@@ -229,7 +231,7 @@ async function toTalk(submission) {
 	};
 }
 
-// The page shows one talk per speaker: the one set in speaker-picks.ts, or
+// The page shows one talk per speaker: the one set in speaker-picks.yaml, or
 // else the earliest scheduled confirmed talk.
 async function pickTalk({ pick, speaker }) {
 	const codes = pick.submission ? [pick.submission] : speaker.submissions;
@@ -253,7 +255,7 @@ async function pickTalk({ pick, speaker }) {
 	);
 	if (talks.length > 1) {
 		console.log(
-			`${pick.slug} has ${talks.length} talks; showing "${talks[0].title}". Set \`submission\` in speaker-picks.ts to choose another.`,
+			`${pick.slug} has ${talks.length} talks; showing "${talks[0].title}". Set \`submission\` in speaker-picks.yaml to choose another.`,
 		);
 	}
 	return talks[0];

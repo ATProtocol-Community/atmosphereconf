@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 import type { IconName } from "../components/site/Icon.astro";
-import { speakerPicks } from "./speaker-picks";
+import { getCollection } from "astro:content";
 import { parse } from "yaml";
 import synced from "./speakers.pretalx.yaml?raw";
 
@@ -66,21 +66,24 @@ const photoFor = ({ slug, file }: { slug: string; file?: string }) =>
 const syncedSpeakers: Record<string, SyncedSpeaker | undefined> = parse(synced);
 
 /** Pretalx first, hand-written picks to fill the gaps. */
-export const speakers: Speaker[] = speakerPicks.map((pick) => {
-	const fromPretalx = syncedSpeakers[pick.slug] ?? {};
-	const { talk } = fromPretalx;
-	return {
-		slug: pick.slug,
-		did: pick.did,
-		name: fromPretalx.name ?? pick.name ?? pick.slug,
-		role: pick.role,
-		handle: fromPretalx.handle,
-		track: isTrack(talk?.track) ? talk.track : pick.track,
-		photo: photoFor({ slug: pick.slug, file: fromPretalx.photo }),
-		bio: fromPretalx.bio ?? pick.bio,
-		talk,
-	};
-});
+export const speakers: Speaker[] = (await getCollection("speakerPicks"))
+	.map(({ data }) => data)
+	.toSorted((first, second) => first.order - second.order)
+	.map((pick) => {
+		const fromPretalx = syncedSpeakers[pick.slug] ?? {};
+		const { talk } = fromPretalx;
+		return {
+			slug: pick.slug,
+			did: pick.did,
+			name: fromPretalx.name ?? pick.name ?? pick.slug,
+			role: pick.role,
+			handle: fromPretalx.handle,
+			track: isTrack(talk?.track) ? talk.track : pick.track,
+			photo: photoFor({ slug: pick.slug, file: fromPretalx.photo }),
+			bio: fromPretalx.bio ?? pick.bio,
+			talk,
+		};
+	});
 
 /** "Thu 29 Apr · 11:00", always in conference time. */
 export function formatSlot(start: string) {
