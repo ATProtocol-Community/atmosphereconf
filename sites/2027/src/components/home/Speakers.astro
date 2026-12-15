@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import Goose from "../../../images/guus/thankful.svg";
+import { speakers, tracks } from "../../data/speakers";
+import Icon from "../site/Icon.astro";
+---
+
+<section class="wrap pt-12 pb-16 md:pb-24" aria-labelledby="speakers">
+	<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+		<h2 class="title lg:text-[56px]/[68px]" id="speakers">Speakers</h2>
+		<a class="btn btn-outline" href="/speakers">
+			View all speakers <span aria-hidden="true">▸</span>
+		</a>
+	</div>
+	<ul class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5">
+		{
+			speakers.map(({ slug, photo, name, role, track }) => (
+				<li class="min-w-0">
+					<a href={`/speakers#${slug}`} class="block card-lift rounded-xl">
+						<div class="relative grid aspect-square place-items-center overflow-hidden rounded-t-xl bg-cream">
+							{photo ? (
+								<Image
+									src={photo}
+									alt=""
+									width={300}
+									height={300}
+									densities={[1, 2]}
+									class="size-full object-cover"
+								/>
+							) : (
+								<Icon name={tracks[track].icon} class="size-20" />
+							)}
+							<span class="absolute top-1.5 left-1.5 flex items-center gap-1.5 rounded-full bg-white py-1.5 pr-3 pl-1.5 eyebrow max-md:py-1 max-md:text-[10px] md:top-4 md:left-4">
+								<Icon name={tracks[track].icon} class="size-4 md:size-6" />
+								{tracks[track].label}
+							</span>
+						</div>
+						<div class="p-2 md:p-4">
+							<h3 class="display text-xl/6 md:text-[28px]/10">{name}</h3>
+							<p class="mt-1 text-sm/5 tracking-[-0.01em] wrap-anywhere text-slate">
+								{role}
+							</p>
+						</div>
+					</a>
+				</li>
+			))
+		}
+		<li>
+			<div class="relative aspect-square overflow-hidden rounded-t-xl bg-navy">
+				<Goose
+					class="absolute top-[2%] -left-[34%] h-auto w-[150%]"
+					aria-hidden="true"
+				/>
+			</div>
+			<p class="p-2 display text-xl/6 md:p-4 md:text-[28px]/10">
+				More to be announced
+			</p>
+		</li>
+	</ul>
+</section>

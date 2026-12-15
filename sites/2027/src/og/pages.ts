@@ -20,6 +20,13 @@ export const ogPages = {
 		path: "/speak",
 		seat: "Speaker",
 	},
+	speakers: {
+		title: "Speakers",
+		description:
+			"The people building for a new internet. Four days, four tracks: Build, Create, Inform and Govern.",
+		path: "/speakers",
+		seat: "Attendee",
+	},
 	rsvp: {
 		title: "RSVP",
 		description: "Count yourself in for AtmosphereConf 2027.",
@@ -54,10 +61,15 @@ export const ogImages: OgImage[] = [
 	...(Object.keys(ogPages) as (keyof typeof ogPages)[]),
 ];
 
-export const ogImageUrl = (
-	image: OgImage,
-	{ site, url }: { site?: URL; url: URL },
-) =>
+export const ogImageUrl = ({
+	image,
+	site,
+	url,
+}: {
+	image: OgImage;
+	site?: URL;
+	url: URL;
+}) =>
 	new URL(
 		`/og/${image}.png`,
 		import.meta.env.DEV ? url : (site ?? url),

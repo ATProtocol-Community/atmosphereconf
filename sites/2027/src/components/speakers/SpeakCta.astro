@@ -1,0 +1,26 @@
+---
+import Icon from "../site/Icon.astro";
+import { cfp } from "../../data/cfp";
+
+const round2 = cfp.rounds[1];
+---
+
+<section class="wrap pt-1 pb-14" aria-labelledby="speak-cta-title">
+	<div
+		class="flex flex-col items-start gap-6 rounded-xl border border-line bg-cream p-6 md:flex-row md:items-center"
+		data-card
+	>
+		<Icon name="microphone" class="size-14 shrink-0" />
+		<div class="flex min-w-0 flex-1 flex-col gap-1">
+			<h2 class="text-lg/6 tracking-[-0.02em]" id="speak-cta-title">
+				Interested in speaking?
+			</h2>
+			<p class="text-sm/5 tracking-[-0.01em] text-slate">
+				{round2.name} of the Call for presentations runs {round2.dates}.
+			</p>
+		</div>
+		<a class="btn btn-outline" href="/speak"
+			>Call for presentations <span aria-hidden="true">▸</span></a
+		>
+	</div>
+</section>

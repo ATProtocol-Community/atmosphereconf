@@ -1,0 +1,157 @@
+---
+import Icon from "../site/Icon.astro";
+import Search from "../../../images/icons/ui/search.svg";
+import SpeakerRow from "./SpeakerRow.astro";
+import { speakers, tracks, type Track } from "../../data/speakers";
+
+const showTalkPlaceholder = speakers.some((speaker) => speaker.talk);
+const pill =
+	"flex h-12 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm/5 tracking-[-0.01em] whitespace-nowrap transition-colors aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white hover:border-navy";
+---
+
+<section
+	class="wrap flex flex-col gap-6 pt-6 pb-16 md:pt-12 md:pb-24"
+	aria-labelledby="speaker-list-title"
+	data-speaker-listing
+>
+	<h2 class="sr-only" id="speaker-list-title">All speakers</h2>
+	<div
+		class="flex flex-col gap-4 py-6 lg:flex-row lg:items-center lg:justify-between"
+	>
+		<label
+			class="flex h-12 w-full items-center gap-3 rounded-lg border border-line bg-white px-4 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-orange lg:max-w-105 lg:flex-1"
+		>
+			<Search class="size-5 shrink-0" aria-hidden="true" />
+			<span class="sr-only">Search speakers</span>
+			<input
+				class="min-w-0 flex-1 bg-transparent text-base/5 tracking-[-0.01em] outline-none placeholder:text-steel"
+				type="search"
+				placeholder="Search names, handles, topics"
+				autocomplete="off"
+				data-speaker-search
+			/>
+		</label>
+		<div
+			class="-mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0 lg:flex-nowrap"
+			role="group"
+			aria-label="Filter by track"
+		>
+			<button
+				class={pill}
+				type="button"
+				aria-pressed="true"
+				data-track-filter="all"
+			>
+				All tracks
+			</button>
+			{
+				(Object.keys(tracks) as Track[]).map((track) => (
+					<button
+						class={pill}
+						type="button"
+						aria-pressed="false"
+						data-track-filter={track}
+					>
+						<Icon name={tracks[track].icon} class="size-7" />
+						{tracks[track].label}
+					</button>
+				))
+			}
+		</div>
+	</div>
+
+	<p class="sr-only" aria-live="polite" data-speaker-count></p>
+	{/* Two cards per row fit only while the cards carry no talk box. */}
+	<ul class:list={["grid gap-6", !showTalkPlaceholder && "lg:grid-cols-2"]}>
+		{
+			speakers.map((speaker) => (
+				<SpeakerRow
+					speaker={speaker}
+					showTalkPlaceholder={showTalkPlaceholder}
+				/>
+			))
+		}
+	</ul>
+	<p
+		class="rounded-2xl border border-line bg-white p-6 text-center text-base/6 text-slate"
+		hidden
+		data-speaker-empty
+	>
+		No speakers match that search yet. Try another name, handle or track.
+	</p>
+</section>
+
+<script>
+	const listing = document.querySelector<HTMLElement>("[data-speaker-listing]");
+	if (listing) {
+		const search = listing.querySelector<HTMLInputElement>(
+			"[data-speaker-search]",
+		);
+		const filters = [
+			...listing.querySelectorAll<HTMLButtonElement>("[data-track-filter]"),
+		];
+		const rows = [...listing.querySelectorAll<HTMLElement>("[data-speaker]")];
+		const empty = listing.querySelector<HTMLElement>("[data-speaker-empty]");
+		const count = listing.querySelector<HTMLElement>("[data-speaker-count]");
+		let track = "all";
+
+		const apply = () => {
+			const terms = (search?.value ?? "").toLowerCase().trim().split(/\s+/);
+			let shown = 0;
+			for (const row of rows) {
+				const searchText = row.dataset.search ?? "";
+				const visible =
+					(track === "all" || row.dataset.track === track) &&
+					terms.every((term) => searchText.includes(term));
+				row.hidden = !visible;
+				if (visible) {
+					shown++;
+				}
+			}
+			if (empty) {
+				empty.hidden = shown > 0;
+			}
+			if (count) {
+				count.textContent = `${shown} ${shown === 1 ? "speaker" : "speakers"} shown`;
+			}
+		};
+
+		search?.addEventListener("input", apply);
+		for (const filter of filters) {
+			const { trackFilter } = filter.dataset;
+			if (!trackFilter) {
+				continue;
+			}
+			filter.addEventListener("click", () => {
+				track = trackFilter;
+				for (const other of filters) {
+					other.setAttribute("aria-pressed", String(other === filter));
+				}
+				apply();
+			});
+		}
+
+		// Only offer "Show full bio" when the clamp actually hides text.
+		for (const row of rows) {
+			const bio = row.querySelector<HTMLElement>("[data-bio]");
+			const toggle = row.querySelector<HTMLButtonElement>("[data-bio-toggle]");
+			const label = toggle?.querySelector<HTMLElement>("[data-bio-label]");
+			if (!bio || !toggle || !label) {
+				continue;
+			}
+			const updateToggle = () => {
+				if (!bio.hasAttribute("data-expanded") && !row.hidden) {
+					toggle.hidden = bio.scrollHeight <= bio.clientHeight;
+				}
+			};
+			new ResizeObserver(updateToggle).observe(bio);
+			toggle.addEventListener("click", () => {
+				const expanded = toggle.getAttribute("aria-expanded") !== "true";
+				toggle.setAttribute("aria-expanded", String(expanded));
+				bio.toggleAttribute("data-expanded", expanded);
+				updateToggle();
+				label.textContent = expanded ? "Show less" : "Show full bio";
+			});
+		}
+	}
+</script>

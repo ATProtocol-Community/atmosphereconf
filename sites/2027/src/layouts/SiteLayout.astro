@@ -30,7 +30,10 @@ const {
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={ogDescription} />
-		<meta property="og:image" content={ogImageUrl(ogImage, Astro)} />
+		<meta
+			property="og:image"
+			content={ogImageUrl({ image: ogImage, site: Astro.site, url: Astro.url })}
+		/>
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:type" content="website" />
